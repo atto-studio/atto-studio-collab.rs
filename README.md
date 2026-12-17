@@ -16,6 +16,14 @@ Coordinates shared revisions; desktop owns local rendering.
 - Conflict resolution and presence
 - Offline reconciliation and authorization
 
+## Security and correctness requirements
+
+Preserve unsaved edits and enforce revision preconditions; distinguish convergence from semantic conflict; authorize every participant.
+
+## Qualification criteria
+
+Replay concurrent human/agent edits, duplicates, partitions and reconnects; verify no silent data loss. Record exact revisions, commands, platform and actual outcomes. Unexecuted checks remain NOT_EXECUTED.
+
 ## First implementation milestone
 
 Replay concurrent edits and demonstrate convergence or explicit conflict.
@@ -39,4 +47,4 @@ Local-first, model-independent, explicit permissions, bounded resources, recover
 
 ## Contributing
 
-Use focused pull requests with tests and documented limitations. Do not claim support without execution evidence. Licensing and contribution policies will be established separately.
+Use focused pull requests with tests and documented limitations. Do not claim support without execution evidence. Licensing and contribution policies will be established separately. Public visibility is not a license grant. Report suspected vulnerabilities privately to maintainers; a dedicated disclosure channel is pending. Never commit credentials or private source.
