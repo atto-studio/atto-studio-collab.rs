@@ -1,0 +1,33 @@
+// Illustrative sketch for atto-studio-collab.rs: how a shared editing
+// session with peers could look in Atto. Design goal, not yet
+// executable.
+
+define pub module collab as
+
+  define enum PeerRole as
+    Observer
+    Editor
+    Owner
+  end
+
+  define actor SharedDocument as
+    state {
+      let string text: ""
+      let int revision: 0
+    }
+
+    // An external edit carries the revision it was produced against;
+    // a stale one conflicts instead of overwriting.
+    receive(ApplyPatch patch) -> void ::
+      self.handle_state(critical-write |s| -> {
+        if patch.revision == s.revision then
+          s.text = patch.replacement
+          s.revision = s.revision + 1
+        else
+          return // stale: keep the intervening local edit
+        fi
+      })
+    end
+  end
+
+end
