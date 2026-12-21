@@ -4,7 +4,7 @@ Collaborative document editing for [Atto Studio](https://github.com/atto-studio)
 
 ## Status
 
-> Status: local hardened scaffold of collaborative document editing built on a deterministic RGA sequence CRDT. Nothing is published; remote CI and non-host platforms are NOT_EXECUTED.
+> Status: local hardened scaffold of collaborative document editing built on a deterministic RGA sequence CRDT. Nothing is published; Linux CI passed on GitHub Actions; Windows and other non-host platforms are NOT_EXECUTED.
 
 ## Implementation status
 
@@ -38,14 +38,14 @@ cargo test --all-targets --all-features
 | Formatting: `cargo fmt --all -- --check` | VERIFIED (pass) |
 | Lints: `cargo clippy --all-targets --all-features -- -D warnings` | VERIFIED (pass) |
 | Tests: `cargo test --all-targets --all-features` | VERIFIED (9 passed, 0 failed) |
-| GitHub Actions CI on remote runners | NOT_EXECUTED (workflow added; no remote run observed at verification time) |
-| Linux and Windows builds/tests | NOT_EXECUTED (not run) |
+| GitHub Actions CI on `ubuntu-latest` | VERIFIED (run 50699873591 passed for revision `884f36678f6599c1cab4d2bfed30bbc84a5409de`) |
+| Windows builds/tests | NOT_EXECUTED (no Windows runner configured) |
 
 ## Known limitations and non-claims
 
 - No network transport, WebSocket server or UI conflict presentation is implemented.
 - Char-level CRDT only; rich-text formatting, file-level merge and CRDT interoperability are not implemented.
-- Cross-platform and remote GitHub Actions CI are NOT_EXECUTED.
+- Linux CI passed on GitHub Actions; Windows and other non-host platforms are NOT_EXECUTED.
 
 
 ## Scope and ownership
